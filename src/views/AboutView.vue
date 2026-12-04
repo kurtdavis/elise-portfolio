@@ -47,7 +47,9 @@ import ViewHeader from '@/components/ViewHeader.vue'
   top: var(--finger-y);
   font-size: clamp(2.5rem, 5vw, 4.5rem);
   line-height: 1;
-  filter: drop-shadow(0 4px 10px rgb(0 0 0 / 0.5));
+  /* Old-photo look: black & white with a touch of sepia to match the hero */
+  filter: grayscale(1) brightness(0.62) contrast(1.9) sepia(0.45)
+    drop-shadow(0 4px 10px rgb(0 0 0 / 0.5));
   pointer-events: none;
   animation: finger-in 0.7s ease-out 1.2s both;
 }
