@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 130">
+  <defs>
+    <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <line x1="0" y1="0" x2="0" y2="4" stroke="#1b1712" stroke-width="1.3"/>
+    </pattern>
+    <pattern id="hatch-dense" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(55)">
+      <line x1="0" y1="0" x2="0" y2="3" stroke="#1b1712" stroke-width="1.4"/>
+    </pattern>
+    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0.3" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="lower">
+      <rect width="260" height="130" fill="url(#shade)"/>
+    </mask>
+    <clipPath id="handClip">
+      <path id="handShape" d="M182 28 C160 24 140 27 124 30 L30 31 C14 31 8 37 9 41 C10 47 16 50 30 50 L104 51
+        C92 51 88 56 89 61 C90 67 96 69 104 69
+        C95 70 93 75 94 79 C95 85 101 86 108 86
+        C101 87 99 91 100 95 C101 100 107 101 114 101
+        C140 103 162 106 182 104 Z"/>
+    </clipPath>
+  </defs>
+
+  <g fill="none" stroke="#1b1712" stroke-linecap="round" stroke-linejoin="round">
+    <!-- sleeve -->
+    <path d="M204 22 L252 18 L254 112 L204 108 Z" fill="#4a3f33" stroke-width="2"/>
+    <path d="M204 22 L252 18 L254 112 L204 108 Z" fill="url(#hatch-dense)" stroke="none"/>
+
+    <!-- hand fill + shading -->
+    <use href="#handShape" fill="#efe4cc"/>
+    <g clip-path="url(#handClip)">
+      <rect width="260" height="130" fill="url(#hatch)" mask="url(#lower)"/>
+      <!-- engraved contour strokes on back of hand -->
+      <path d="M128 36 C150 33 168 33 182 35" stroke-width=".9"/>
+      <path d="M126 41 C150 38 168 39 182 41" stroke-width=".8"/>
+      <path d="M40 46 C70 46 95 47 118 47" stroke-width=".8"/>
+      <path d="M30 49 C60 49 90 50 104 50" stroke-width="2.2"/>
+      <path d="M150 30 L150 104 M156 30 L156 104 M162 29 L162 104 M168 28 L168 104 M174 28 L174 104" stroke-width=".7" opacity=".7"/>
+      <path d="M50 43 C75 43 95 44 112 44" stroke-width=".6"/>
+    </g>
+    <use href="#handShape" stroke-width="2.4"/>
+
+    <!-- fingernail -->
+    <path d="M14 36 C20 35 26 36 28 40 C26 44 20 45 14 44" stroke-width="1.4" fill="#f6eedb"/>
+    <!-- index knuckle creases -->
+    <path d="M62 33 C64 38 64 44 62 49" stroke-width="1"/>
+    <path d="M66 34 C67 38 67 44 66 48" stroke-width=".7"/>
+
+    <!-- curled finger separations -->
+    <path d="M104 69 C116 69 126 68 138 66" stroke-width="1.6"/>
+    <path d="M108 86 C120 86 130 85 142 82" stroke-width="1.6"/>
+    <!-- curled fingernails -->
+    <path d="M91 58 C95 56 99 57 100 61 C99 64 95 65 91 64" stroke-width="1.1"/>
+    <path d="M96 76 C100 74 104 75 105 79 C104 82 100 83 96 82" stroke-width="1.1"/>
+    <path d="M102 92 C106 90 110 91 111 95 C110 98 106 99 102 98" stroke-width="1.1"/>
+
+    <!-- thumb lying over the middle finger -->
+    <path d="M176 55 C160 52 140 53 124 55 C114 56 110 60 111 64 C112 68 118 70 126 69 C145 68 162 70 176 74"
+          fill="#efe4cc" stroke-width="2.2"/>
+    <path d="M114 58 C118 57 122 58 123 62 C122 65 118 66 114 65" stroke-width="1.1"/>
+    <path d="M140 67 C152 66 164 67 174 70" stroke-width=".8"/>
+
+    <!-- cuff -->
+    <path d="M180 22 C186 20 200 20 206 22 L206 108 C200 111 186 111 180 108 C182 80 182 50 180 22 Z"
+          fill="#f6eedb" stroke-width="2.2"/>
+    <path d="M186 24 C188 50 188 80 186 106" stroke-width=".8"/>
+    <path d="M200 23 C201 50 201 80 200 107" stroke-width=".8"/>
+    <circle cx="193" cy="96" r="3.2" fill="#f6eedb" stroke-width="1.4"/>
+    <circle cx="193" cy="96" r=".9" fill="#1b1712" stroke="none"/>
+  </g>
+</svg>

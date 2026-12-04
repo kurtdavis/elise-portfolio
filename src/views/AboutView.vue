@@ -5,7 +5,7 @@ import ViewHeader from '@/components/ViewHeader.vue'
 <template>
   <ViewHeader bgSrc="imgs/elise-baking.jpg">
     <section class="masthead" aria-label="Introduction">
-      <span class="finger" aria-hidden="true"><span class="finger__bounce">👈</span></span>
+      <span class="finger" aria-hidden="true"><img class="finger__bounce" src="imgs/pointing-hand.svg" alt="" /></span>
       <h1 class="font-display enter">Elise Davis</h1>
       <p class="about__tagline enter enter-2">Artist &middot; Baker</p>
       <p class="about__intro enter enter-3">
@@ -45,16 +45,16 @@ import ViewHeader from '@/components/ViewHeader.vue'
   position: absolute;
   left: var(--finger-x);
   top: var(--finger-y);
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
-  line-height: 1;
-  /* Old-photo look: black & white with a touch of sepia to match the hero */
-  filter: grayscale(1) brightness(0.62) contrast(1.9) sepia(0.45)
-    drop-shadow(0 4px 10px rgb(0 0 0 / 0.5));
+  width: clamp(8rem, 16vw, 15rem);
+  /* Vintage engraved hand (original SVG); light sepia to sit in the photo */
+  filter: sepia(0.3) drop-shadow(0 4px 10px rgb(0 0 0 / 0.5));
   pointer-events: none;
   animation: finger-in 0.7s ease-out 1.2s both;
 }
 .finger__bounce {
-  display: inline-block;
+  display: block;
+  width: 100%;
+  height: auto;
   animation: finger-bounce 1.1s ease-in-out 1.9s infinite;
 }
 @keyframes finger-in {
