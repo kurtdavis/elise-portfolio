@@ -11,17 +11,41 @@ function onScroll() {
     window.removeEventListener('scroll', onScroll)
   }
 }
+
+// Keep the hand pinned to the photo, not the page: v-parallax moves its
+// image with an inline translateY on scroll, so mirror that offset onto the
+// hand whenever Vuetify updates it.
+const finger = ref(null)
+let observer = null
+function syncToPhoto() {
+  const hand = finger.value
+  const img = hand?.closest('.v-parallax')?.querySelector('.v-img__img')
+  if (!hand || !img) return
+  const tf = getComputedStyle(img).transform
+  const t = tf && tf !== 'none' ? new DOMMatrixReadOnly(tf).m42 : 0
+  hand.style.translate = `0 ${t}px`
+}
+
 onMounted(() => {
   window.addEventListener('scroll', onScroll, { passive: true })
   onScroll()
+  const parallax = finger.value?.closest('.v-parallax')
+  if (parallax) {
+    observer = new MutationObserver(syncToPhoto)
+    observer.observe(parallax, { subtree: true, childList: true, attributes: true, attributeFilter: ['style'] })
+    syncToPhoto()
+  }
 })
-onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', onScroll)
+  observer?.disconnect()
+})
 </script>
 
 <template>
   <ViewHeader bgSrc="imgs/elise-baking.jpg" height="calc(125svh - 68px)">
     <section class="masthead" aria-label="Introduction">
-      <span class="finger" :class="{ 'finger--shown': showFinger }" aria-hidden="true"><img class="finger__bounce" src="imgs/pointing-hand.png" alt="" /></span>
+      <span ref="finger" class="finger" :class="{ 'finger--shown': showFinger }" aria-hidden="true"><img class="finger__bounce" src="imgs/pointing-hand.png" alt="" /></span>
       <h1 class="font-display enter">Elise Davis</h1>
       <p class="about__tagline enter enter-2">Artist &middot; Baker</p>
       <p class="about__intro enter enter-3">
@@ -60,7 +84,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 /* Finger pointing at Elise's face. Tune --finger-x / --finger-y to aim. */
 .finger {
   --finger-x: 63%;
-  --finger-y: 12%;
+  --finger-y: 15%;
   position: absolute;
   left: var(--finger-x);
   top: var(--finger-y);
