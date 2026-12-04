@@ -51,8 +51,8 @@ export const cardItems = [
 export const items = [
 	{
 		msg: 'Another Home',
-		img: 'public/imgs/portfolio/Davis_Elise_P4.jpeg',
-		thumb: 'public/imgs/portfolio/Davis_Elise_P4.jpeg',
+		img: 'imgs/portfolio/Davis_Elise_P4.jpeg',
+		thumb: 'imgs/portfolio/thumbs/Davis_Elise_P4.png',
 		subMsg: 'Drypoint Print',
 		tags: ['print', 'ink'],
 	},
