@@ -9,6 +9,7 @@ import router from './router'
 // Vuetify
 import 'vuetify/styles'
 import vuetify from "@/plugins/vuetify";
+import '@/assets/spiffy.css'
 
 const app = createApp(App)
 

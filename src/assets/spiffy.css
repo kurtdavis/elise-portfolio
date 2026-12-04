@@ -1,0 +1,173 @@
+/* ---------------------------------------------------------------------------
+   Spiffy: global look + scroll-driven fades
+   ---------------------------------------------------------------------------
+   The edge fades below recreate the idea behind tw-fade (pete.design/tw-fade)
+   in plain CSS, since this project doesn't use Tailwind:
+     - a CSS mask fades the edges of a scroll container
+     - each edge only fades when there's more content in that direction
+       (driven by a scroll timeline — no JavaScript)
+     - eased alpha ramps, so content dissolves instead of hard-clipping
+   Browsers without scroll-driven animations get a static fade on the far edge.
+--------------------------------------------------------------------------- */
+
+:root {
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body,
+.v-application {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.01em;
+}
+
+/* ---- Edge fade (horizontal + vertical scrollers) ------------------------- */
+
+@property --fade-start {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --fade-end {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+.fade-x,
+.fade-y {
+  --fade-size: 4.5rem;
+  --fade-dir: to right;
+  -webkit-mask-image: var(--fade-mask);
+  mask-image: var(--fade-mask);
+  /* Eased ramp: 0 → .15 → .5 → .85 → 1 across the fade length */
+  --fade-mask: linear-gradient(
+    var(--fade-dir),
+    transparent 0,
+    rgb(0 0 0 / 0.15) calc(var(--fade-start) * 0.25),
+    rgb(0 0 0 / 0.5) calc(var(--fade-start) * 0.5),
+    rgb(0 0 0 / 0.85) calc(var(--fade-start) * 0.75),
+    #000 var(--fade-start),
+    #000 calc(100% - var(--fade-end)),
+    rgb(0 0 0 / 0.85) calc(100% - var(--fade-end) * 0.75),
+    rgb(0 0 0 / 0.5) calc(100% - var(--fade-end) * 0.5),
+    rgb(0 0 0 / 0.15) calc(100% - var(--fade-end) * 0.25),
+    transparent 100%
+  );
+}
+.fade-y {
+  --fade-dir: to bottom;
+}
+.fade-lg {
+  --fade-size: 7rem;
+}
+
+@keyframes fade-in-start {
+  from { --fade-start: 0px; }
+  to   { --fade-start: var(--fade-size); }
+}
+@keyframes fade-out-end {
+  from { --fade-end: var(--fade-size); }
+  to   { --fade-end: 0px; }
+}
+
+@supports (animation-timeline: scroll()) {
+  .fade-x,
+  .fade-y {
+    animation:
+      fade-in-start linear both,
+      fade-out-end linear both;
+    animation-range:
+      0 var(--fade-size),
+      calc(100% - var(--fade-size)) 100%;
+  }
+  .fade-x { animation-timeline: scroll(self inline), scroll(self inline); }
+  .fade-y { animation-timeline: scroll(self block), scroll(self block); }
+}
+
+@supports not (animation-timeline: scroll()) {
+  .fade-x,
+  .fade-y {
+    --fade-end: var(--fade-size);
+  }
+}
+
+/* ---- Scroll reveals ------------------------------------------------------ */
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* Items inside a horizontal strip ease in/out as they cross its edges */
+@keyframes reveal-inline {
+  0%   { opacity: 0.35; scale: 0.9; }
+  22%  { opacity: 1;    scale: 1; }
+  78%  { opacity: 1;    scale: 1; }
+  100% { opacity: 0.35; scale: 0.9; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.enter {
+  animation: fade-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.enter-2 { animation-delay: 0.15s; }
+.enter-3 { animation-delay: 0.3s; }
+
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 70%;
+  }
+  .reveal-inline {
+    animation: reveal-inline linear both;
+    animation-timeline: view(inline);
+    animation-range: cover 0% cover 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal,
+  .reveal-inline,
+  .enter {
+    animation: none !important;
+  }
+}
+
+/* ---- Route transition ---------------------------------------------------- */
+
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.page-leave-to {
+  opacity: 0;
+}
