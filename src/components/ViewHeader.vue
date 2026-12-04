@@ -13,14 +13,19 @@ defineProps({
     type: String,
     required: true
   },
+  height: {
+    type: String,
+    default: 'calc(100svh - 68px)'
+  },
 })
 </script>
 
 <template>
   <v-parallax
-			scale=.3
+      scale=.3
       :src="bgSrc"
-      class=" mb-4 fade-transition-move">
+      :height="height"
+      class="hero">
 
     <slot name="default"/>
 
