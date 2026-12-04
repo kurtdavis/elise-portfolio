@@ -5,6 +5,7 @@ import ViewHeader from '@/components/ViewHeader.vue'
 <template>
   <ViewHeader bgSrc="imgs/elise-baking.jpg">
     <section class="masthead" aria-label="Introduction">
+      <span class="finger" aria-hidden="true"><span class="finger__bounce">👈</span></span>
       <h1 class="font-display enter">Elise Davis</h1>
       <p class="about__tagline enter enter-2">Artist &middot; Baker</p>
       <p class="about__intro enter enter-3">
@@ -30,8 +31,46 @@ import ViewHeader from '@/components/ViewHeader.vue'
 </template>
 
 <style>
-.masthead {
-  height: 100vh;
+/* Hero is exactly one screen tall and the vignette covers all of it,
+   so no un-shaded strip slides up from the bottom while scrolling. */
+.hero .masthead {
+  position: relative;
+  height: 100%;
+}
+
+/* Finger pointing at Elise's face. Tune --finger-x / --finger-y to aim. */
+.finger {
+  --finger-x: 63%;
+  --finger-y: 10%;
+  position: absolute;
+  left: var(--finger-x);
+  top: var(--finger-y);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1;
+  filter: drop-shadow(0 4px 10px rgb(0 0 0 / 0.5));
+  pointer-events: none;
+  animation: finger-in 0.7s ease-out 1.2s both;
+}
+.finger__bounce {
+  display: inline-block;
+  animation: finger-bounce 1.1s ease-in-out 1.9s infinite;
+}
+@keyframes finger-in {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes finger-bounce {
+  0%, 100% { transform: translateX(0); }
+  40%      { transform: translateX(-22px); }
+  60%      { transform: translateX(-14px); }
+}
+/* On tall/narrow screens the photo is cropped from the sides and the face moves,
+   so only show the finger where it reliably lands next to her. */
+@media (max-aspect-ratio: 4/3) {
+  .finger { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .finger, .finger__bounce { animation: none; }
 }
 .about__tagline {
   text-transform: uppercase;

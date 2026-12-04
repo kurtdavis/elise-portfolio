@@ -18,9 +18,10 @@ defineProps({
 
 <template>
   <v-parallax
-			scale=.3
+      scale=.3
       :src="bgSrc"
-      class=" mb-4 fade-transition-move">
+      height="calc(100svh - 68px)"
+      class="hero">
 
     <slot name="default"/>
 
