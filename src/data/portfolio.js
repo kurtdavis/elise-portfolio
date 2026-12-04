@@ -50,6 +50,13 @@ export const cardItems = [
 
 export const items = [
 	{
+		msg: 'Another Home',
+		img: 'public/imgs/portfolio/Davis_Elise_P4.jpeg',
+		thumb: 'public/imgs/portfolio/Davis_Elise_P4.jpeg',
+		subMsg: 'Drypoint Print',
+		tags: ['print', 'ink'],
+	},
+	{
 		msg: 'Cartoon Card',
 		img: 'imgs/portfolio/comic-scenes.jpeg',
 		thumb: 'imgs/portfolio/thumbs/comic-scenes.png',
