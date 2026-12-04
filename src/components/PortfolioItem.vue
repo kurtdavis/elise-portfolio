@@ -1,123 +1,101 @@
 <script setup>
-import { ref, computed } from 'vue'
 defineProps({
-	view: {
-		type: String,
-		required: false,
-		default: 'medium'
-	},
-	msg: {
-		type: String,
-		required: true,
-	},
-	img: {
-		type: String,
-		required: true,
-	},
-  thumb: {
-    type: String,
-    required: false,
-  },
-	date: {
-		type: String,
-		required: false,
-		default: null
-	},
-	subMsg: {
-		type: String,
-		required: false,
-		default: null,
-	},
-  tags: {
-    type: Array,
-    required: false,
-    default: null,
-  },
-	details: {
-		type: String,
-		required: false,
-		default: null,
-	},
+  msg: { type: String, required: true },
+  img: { type: String, required: true },
+  thumb: { type: String, required: false },
+  date: { type: String, required: false, default: null },
+  subMsg: { type: String, required: false, default: null },
+  tags: { type: Array, required: false, default: null },
+  details: { type: String, required: false, default: null },
 })
-
-let show = ref(false)
+defineEmits(['showDetails'])
 </script>
 
 <template>
-<!--  -width="344" -->
-	<v-card   >
-		<v-img
-        @click="$emit('showDetails')"
-        class="v-icon--clickable"
-				:src="thumb || img"
-				height="200px"
-				cover ></v-img>
-
-		<v-card-title>
-			{{ msg }}
-			<small v-if="date" class="float-right font-weight-light">
-<!--			{{ new Date(date).toLocaleDateString() }}-->
-        {{date}}
-			</small>
-		</v-card-title>
-		<v-card-subtitle v-if="subMsg">
-			{{ subMsg }}
-		</v-card-subtitle>
-<!--    <v-card-subtitle v-if="tags">-->
-<!--      <v-chip v-for="tag in tags"-->
-<!--              :key="tag"-->
-<!--              size="small"-->
-<!--              variant="plain"-->
-<!--              color="secondary"-->
-<!--              @click="$emit('tagClick', tag)"-->
-<!--              class="mr-2" v-html="tag"/>-->
-<!--    </v-card-subtitle>-->
-
-    <v-card-actions v-if="view == 'small'">
-      <v-btn @click="$emit('showDetails')" block="" variant="outlined">
-        View
-			</v-btn>
-<!--			<v-spacer></v-spacer>-->
-
-<!--			<v-btn-->
-<!--					:icon="show ? 'mdi-chevron-up' : 'mdi-chevron-down'"-->
-<!--					@click="show = !show"-->
-<!--			></v-btn>-->
-		</v-card-actions>
-
-		<v-expand-transition>
-			<div v-show="show">
-				<v-divider></v-divider>
-
-				<v-card-text>
-					{{ details }}
-				</v-card-text>
-			</div>
-		</v-expand-transition>
-	</v-card>
+  <figure class="art-tile">
+    <button
+      type="button"
+      class="art-tile__btn"
+      :aria-label="`View ${msg}`"
+      @click="$emit('showDetails')"
+    >
+      <img
+        class="art-tile__img"
+        :src="thumb || img"
+        :alt="msg"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption class="art-tile__caption">
+        <span class="art-tile__title font-display">{{ msg }}</span>
+        <span v-if="subMsg" class="art-tile__sub">{{ subMsg }}</span>
+      </figcaption>
+    </button>
+  </figure>
 </template>
 
 <style scoped>
-h1 {
-  font-weight: 500;
-  font-size: 2.6rem;
-  top: -10px;
+.art-tile {
+  margin: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgb(var(--v-theme-surface));
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.2),
+    0 12px 32px -12px rgb(0 0 0 / 0.45);
+  transition: box-shadow 0.3s ease, translate 0.3s ease;
+}
+.art-tile:hover,
+.art-tile:focus-within {
+  translate: 0 -4px;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.2),
+    0 22px 44px -14px rgb(0 0 0 / 0.55);
 }
 
-h3 {
-  font-size: 1.2rem;
+.art-tile__btn {
+  all: unset;
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  cursor: zoom-in;
+}
+.art-tile__btn:focus-visible {
+  outline: 3px solid rgb(var(--v-theme-secondary));
+  outline-offset: -3px;
+  border-radius: 18px;
 }
 
-.greetings h1,
-.greetings h3 {
-  text-align: center;
+.art-tile__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.art-tile:hover .art-tile__img {
+  transform: scale(1.06);
 }
 
-@media (min-width: 1024px) {
-  .greetings h1,
-  .greetings h3 {
-    display: block;
-    text-align: left;
-  }
+.art-tile__caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 2.5rem 1rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  color: #fff;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.75), rgb(0 0 0 / 0.35) 55%, transparent);
+}
+.art-tile__title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.art-tile__sub {
+  font-size: 0.8rem;
+  opacity: 0.8;
+  letter-spacing: 0.02em;
 }
 </style>

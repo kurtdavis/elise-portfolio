@@ -45,13 +45,35 @@ const eliseDarkTheme = {
 }
 
 
+const eliseLightTheme = {
+    name: 'eliseLightTheme',
+    dark: false,
+    colors: {
+        background: '#F7F3EE',
+        surface: '#FFFFFF',
+        'surface-bright': '#FFFFFF',
+        'surface-light': '#EFEAE3',
+        primary: '#1867C0',
+        'primary-darken-1': '#1F5592',
+        secondary: '#2E8C89',
+        'secondary-darken-1': '#018786',
+        error: '#B00020',
+        info: '#2196F3',
+        success: '#4CAF50',
+        warning: '#FB8C00',
+    },
+}
+
 export default createVuetify({
     components,
     directives,
     blueprint: md3,
-    defaultTheme: 'eliseDarkTheme',
-    themes: {
-        eliseDarkTheme,
+    theme: {
+        defaultTheme: 'eliseDarkTheme',
+        themes: {
+            eliseDarkTheme,
+            eliseLightTheme,
+        },
     },
     defaults: {
         global: {

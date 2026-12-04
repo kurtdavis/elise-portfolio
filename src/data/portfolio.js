@@ -18,7 +18,7 @@ export const cardItems = [
 	},
 	{
 		msg: 'Llama Birthday Card',
-		img: 'imgs/portfolio/bdcard-llama.jpeg',
+		img: 'imgs/portfolio/cards/bdcard-llama.jpeg',
 		thumb: 'imgs/portfolio/cards/thumbs/bdcard-llama.png',
 		tags: ['card', 'birthday'],
 	},
@@ -29,7 +29,7 @@ export const cardItems = [
 		tags: ['card', 'birthday'],
 	},
 	{
-		msg: 'Thank You Flower Card 2',
+		msg: 'Thank You Flower Card',
 		img: 'imgs/portfolio/cards/card-thankyou.jpeg',
 		thumb: 'imgs/portfolio/cards/thumbs/card-thankyou.png',
 		tags: ['card', 'thankyou', 'flower'],
@@ -116,7 +116,6 @@ export const items = [
 	{
 		msg: 'A Barn',
 		img: 'imgs/projects/barn.jpg',
-		thumb: 'imgs/projects/thumbs/barn.png',
 		subMsg: 'A harvest host\'s barn in the midwest',
 		date: '5/23/2021',
 		tags: ['barn', 'harvest host'],
@@ -125,7 +124,6 @@ export const items = [
 	{
 		msg: 'Flower Card',
 		img: 'imgs/projects/card-flowers.jpg',
-		thumb: 'imgs/projects/thumbs/card-flowers.png',
 		subMsg: 'Watercolor',
 		tags: ['card', 'flower'],
 		details: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.'
@@ -133,7 +131,6 @@ export const items = [
 	{
 		msg: 'Me, in latin class',
 		img: 'imgs/projects/doodle-yawn.jpg',
-		thumb: 'imgs/projects/thumbs/doodle-yawn.png',
 		subMsg: 'Mechanical Pencil on Book',
 		tags: ['doodle', 'mechanical pencil'],
 		details: 'I don\'t always pay attention to latin lectures, but when I do, I create doodles.'

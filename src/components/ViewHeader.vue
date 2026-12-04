@@ -1,5 +1,4 @@
 <script setup>
-import router from "@/router";
 
 defineProps({
   title: {
@@ -45,9 +44,9 @@ defineProps({
   background: radial-gradient(ellipse at center, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 37%, rgba(0,0,0,0.65) 100%), no-repeat center center scroll;
 }
 
-h1 {
+.masthead h1 {
   font-style: normal;
-  font-weight: bold;
+  font-weight: 600;
   color: #eee;
   font-size: 11vmin;
   letter-spacing: 0.03em;
@@ -57,7 +56,7 @@ h1 {
 }
 
 
-button {
+.masthead > button {
   background: #098191;
   transition: background ease .25s;
   border-radius: 5px;
@@ -73,10 +72,10 @@ button {
   -webkit-appearance: none;
   -moz-appearance: none;
 }
-button:hover {
+.masthead > button:hover {
   background: #63b6b8
 }
-button:focus {
+.masthead > button:focus {
   outline: 1px solid #fff;
   outline-offset: -4px;
 }
