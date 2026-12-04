@@ -1,11 +1,27 @@
 <script setup>
+import { ref, onMounted, onBeforeUnmount } from 'vue'
 import ViewHeader from '@/components/ViewHeader.vue'
+
+// Reveal the pointing hand once the visitor scrolls a little (then keep it).
+const showFinger = ref(false)
+const REVEAL_AT = 60 // px scrolled
+function onScroll() {
+  if (window.scrollY > REVEAL_AT) {
+    showFinger.value = true
+    window.removeEventListener('scroll', onScroll)
+  }
+}
+onMounted(() => {
+  window.addEventListener('scroll', onScroll, { passive: true })
+  onScroll()
+})
+onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 </script>
 
 <template>
-  <ViewHeader bgSrc="imgs/elise-baking.jpg">
+  <ViewHeader bgSrc="imgs/elise-baking.jpg" height="calc(125svh - 68px)">
     <section class="masthead" aria-label="Introduction">
-      <span class="finger" aria-hidden="true"><img class="finger__bounce" src="imgs/pointing-hand.png" alt="" /></span>
+      <span class="finger" :class="{ 'finger--shown': showFinger }" aria-hidden="true"><img class="finger__bounce" src="imgs/pointing-hand.png" alt="" /></span>
       <h1 class="font-display enter">Elise Davis</h1>
       <p class="about__tagline enter enter-2">Artist &middot; Baker</p>
       <p class="about__intro enter enter-3">
@@ -31,17 +47,20 @@ import ViewHeader from '@/components/ViewHeader.vue'
 </template>
 
 <style>
-/* Hero is exactly one screen tall and the vignette covers all of it,
-   so no un-shaded strip slides up from the bottom while scrolling. */
+/* The vignette covers the whole hero, so no un-shaded strip slides up
+   from the bottom while scrolling. The hero is a bit taller than the
+   screen to leave room to scroll; the text stays centred in the first screen. */
 .hero .masthead {
   position: relative;
   height: 100%;
+  justify-content: flex-start;
+  padding-top: max(3rem, calc((100svh - 68px - 26rem) / 2));
 }
 
 /* Finger pointing at Elise's face. Tune --finger-x / --finger-y to aim. */
 .finger {
   --finger-x: 63%;
-  --finger-y: 10%;
+  --finger-y: 12%;
   position: absolute;
   left: var(--finger-x);
   top: var(--finger-y);
@@ -49,13 +68,18 @@ import ViewHeader from '@/components/ViewHeader.vue'
   /* Public-domain engraved hand (publicdomainpictures.net), mirrored; light sepia to sit in the photo */
   filter: sepia(0.3) drop-shadow(0 4px 10px rgb(0 0 0 / 0.5));
   pointer-events: none;
-  animation: finger-in 0.7s ease-out 1.2s both;
+  opacity: 0;
+}
+.finger--shown {
+  animation: finger-in 0.7s ease-out both;
 }
 .finger__bounce {
   display: block;
   width: 100%;
   height: auto;
-  animation: finger-bounce 1.1s ease-in-out 1.9s infinite;
+}
+.finger--shown .finger__bounce {
+  animation: finger-bounce 1.1s ease-in-out 0.7s infinite;
 }
 @keyframes finger-in {
   from { opacity: 0; transform: translateX(24px); }
@@ -72,7 +96,8 @@ import ViewHeader from '@/components/ViewHeader.vue'
   .finger { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .finger, .finger__bounce { animation: none; }
+  .finger--shown { animation: none; opacity: 1; }
+  .finger--shown .finger__bounce { animation: none; }
 }
 .about__tagline {
   text-transform: uppercase;

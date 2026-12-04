@@ -13,6 +13,10 @@ defineProps({
     type: String,
     required: true
   },
+  height: {
+    type: String,
+    default: 'calc(100svh - 68px)'
+  },
 })
 </script>
 
@@ -20,7 +24,7 @@ defineProps({
   <v-parallax
       scale=.3
       :src="bgSrc"
-      height="calc(100svh - 68px)"
+      :height="height"
       class="hero">
 
     <slot name="default"/>
